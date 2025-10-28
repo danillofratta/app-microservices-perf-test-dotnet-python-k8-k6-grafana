@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "Su0ND3n/+oo=",
+  "success": true,
+  "projectFilePath": "C:\\1 Arquivos\\TI\\0 Dev\\GitHub\\Public\\app-microservices-perf-test-dotnet-python-k8-k6-grafana\\dotnet-rabbit-consumer\\dotnet-rabbit-consumer.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\danil\\.nuget\\packages\\rabbitmq.client\\6.8.1\\rabbitmq.client.6.8.1.nupkg.sha512",
+    "C:\\Users\\danil\\.nuget\\packages\\system.memory\\4.5.5\\system.memory.4.5.5.nupkg.sha512",
+    "C:\\Users\\danil\\.nuget\\packages\\system.threading.channels\\7.0.0\\system.threading.channels.7.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,17 @@
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\bin\Debug\net8.0\dotnet-api.exe
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\bin\Debug\net8.0\dotnet-api.deps.json
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\bin\Debug\net8.0\dotnet-api.runtimeconfig.json
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\bin\Debug\net8.0\dotnet-api.dll
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\bin\Debug\net8.0\dotnet-api.pdb
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\bin\Debug\net8.0\RabbitMQ.Client.dll
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-rabbit-consumer.csproj.AssemblyReference.cache
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-rabbit-consumer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-rabbit-consumer.AssemblyInfoInputs.cache
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-rabbit-consumer.AssemblyInfo.cs
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-rabbit-consumer.csproj.CoreCompileInputs.cache
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-r.11403483.Up2Date
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-api.dll
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\refint\dotnet-api.dll
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-api.pdb
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\dotnet-rabbit-consumer.genruntimeconfig.cache
+C:\Users\danil\Downloads\perf-test-dotnet-python-mq-full\dotnet-rabbit-consumer\obj\Debug\net8.0\ref\dotnet-api.dll

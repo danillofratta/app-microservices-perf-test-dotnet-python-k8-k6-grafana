@@ -1,0 +1,341 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: perf-test
+---
+# RabbitMQ
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:3-management
+        ports:
+        - containerPort: 5672
+        - containerPort: 15672
+        env:
+        - name: RABBITMQ_DEFAULT_USER
+          value: guest
+        - name: RABBITMQ_DEFAULT_PASS
+          value: guest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: perf-test
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+  - port: 5672
+    targetPort: 5672
+    protocol: TCP
+  - port: 15672
+    targetPort: 15672
+    protocol: TCP
+---
+# Zookeeper
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zookeeper
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zookeeper
+  template:
+    metadata:
+      labels:
+        app: zookeeper
+    spec:
+      containers:
+      - name: zookeeper
+        image: confluentinc/cp-zookeeper:7.6.1
+        env:
+        - name: ZOOKEEPER_CLIENT_PORT
+          value: "2181"
+        ports:
+        - containerPort: 2181
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zookeeper
+  namespace: perf-test
+spec:
+  selector:
+    app: zookeeper
+  ports:
+  - port: 2181
+    targetPort: 2181
+---
+# Kafka
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka
+  template:
+    metadata:
+      labels:
+        app: kafka
+    spec:
+      containers:
+      - name: kafka
+        image: confluentinc/cp-kafka:7.6.1
+        env:
+        - name: KAFKA_BROKER_ID
+          value: "1"
+        - name: KAFKA_ZOOKEEPER_CONNECT
+          value: zookeeper:2181
+        - name: KAFKA_LISTENERS
+          value: PLAINTEXT://0.0.0.0:9092
+        - name: KAFKA_ADVERTISED_LISTENERS
+          value: PLAINTEXT://kafka:9092
+        - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+          value: "1"
+        ports:
+        - containerPort: 9092
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka
+  namespace: perf-test
+spec:
+  selector:
+    app: kafka
+  ports:
+  - port: 9092
+    targetPort: 9092
+---
+# Kafdrop
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafdrop
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafdrop
+  template:
+    metadata:
+      labels:
+        app: kafdrop
+    spec:
+      containers:
+      - name: kafdrop
+        image: obsidiandynamics/kafdrop
+        env:
+        - name: KAFKA_BROKERCONNECT
+          value: kafka:9092
+        ports:
+        - containerPort: 9000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafdrop
+  namespace: perf-test
+spec:
+  selector:
+    app: kafdrop
+  ports:
+  - port: 9000
+    targetPort: 9000
+---
+# .NET API
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnet-api
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dotnet-api
+  template:
+    metadata:
+      labels:
+        app: dotnet-api
+    spec:
+      containers:
+      - name: dotnet-api
+        image: dotnet-api:latest
+        env:
+        - name: RABBIT_HOST
+          value: rabbitmq
+        - name: KAFKA_BROKER
+          value: kafka:9092
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dotnet-api
+  namespace: perf-test
+spec:
+  selector:
+    app: dotnet-api
+  ports:
+  - port: 80
+    targetPort: 80
+---
+# Python API
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-api
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-api
+  template:
+    metadata:
+      labels:
+        app: python-api
+    spec:
+      containers:
+      - name: python-api
+        image: python-api:latest
+        env:
+        - name: RABBIT_HOST
+          value: rabbitmq
+        - name: KAFKA_BROKER
+          value: kafka:9092
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-api
+  namespace: perf-test
+spec:
+  selector:
+    app: python-api
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+# .NET RabbitMQ Consumer
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnet-rabbit-consumer
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dotnet-rabbit-consumer
+  template:
+    metadata:
+      labels:
+        app: dotnet-rabbit-consumer
+    spec:
+      containers:
+      - name: dotnet-rabbit-consumer
+        image: dotnet-rabbit-consumer:latest
+        env:
+        - name: RABBIT_HOST
+          value: rabbitmq
+---
+# .NET Kafka Consumer
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnet-kafka-consumer
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dotnet-kafka-consumer
+  template:
+    metadata:
+      labels:
+        app: dotnet-kafka-consumer
+    spec:
+      containers:
+      - name: dotnet-kafka-consumer
+        image: dotnet-kafka-consumer:latest
+        env:
+        - name: KAFKA_BROKER
+          value: kafka:9092
+        - name: KAFKA_TOPIC
+          value: test_topic
+---
+# Python RabbitMQ Consumer
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-rabbit-consumer
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-rabbit-consumer
+  template:
+    metadata:
+      labels:
+        app: python-rabbit-consumer
+    spec:
+      containers:
+      - name: python-rabbit-consumer
+        image: python-rabbit-consumer:latest
+        env:
+        - name: RABBIT_HOST
+          value: amqp://guest:guest@rabbitmq:5672/
+---
+# Python Kafka Consumer
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-kafka-consumer
+  namespace: perf-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-kafka-consumer
+  template:
+    metadata:
+      labels:
+        app: python-kafka-consumer
+    spec:
+      containers:
+      - name: python-kafka-consumer
+        image: python-kafka-consumer:latest
+        env:
+        - name: KAFKA_BROKER
+          value: kafka:9092
+        - name: KAFKA_TOPIC
+          value: test_topic

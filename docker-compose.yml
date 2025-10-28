@@ -139,6 +139,41 @@ services:
     depends_on:
       - influxdb      
 
+  node-api:
+    build: ./node-api
+    container_name: node-api
+    ports:
+      - "3001:3001"
+    environment:
+      RABBIT_HOST: "rabbitmq"
+      KAFKA_BROKER: "kafka:9092"
+    networks:
+      - kafka-net
+      - mq-net
+    depends_on:
+      - kafka
+      - rabbitmq
+
+  node-rabbit-consumer:
+    build: ./node-rabbit-consumer
+    container_name: node-rabbit-consumer
+    environment:
+      RABBIT_HOST: "rabbitmq"
+    networks:
+      - mq-net
+    depends_on:
+      - rabbitmq
+
+  node-kafka-consumer:
+    build: ./node-kafka-consumer
+    container_name: node-kafka-consumer
+    environment:
+      KAFKA_BROKER: "kafka:9092"
+    networks:
+      - kafka-net
+    depends_on:
+      - kafka      
+
 networks:
   kafka-net:
     driver: bridge

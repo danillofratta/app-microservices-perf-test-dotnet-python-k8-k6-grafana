@@ -1,7 +1,7 @@
 
-# 🧪 Performance & Load Test with .NET, Python, RabbitMQ, and Kafka
+# 🧪 Performance & Load Test with .NET, Python, Nodejs, RabbitMQ, and Kafka
 
-This project demonstrates performance testing using **.NET Minimal API** and **Python FastAPI** with **RabbitMQ** and **Kafka** message brokers.  
+This project demonstrates performance testing using **.NET Minimal API** and **Python FastAPI** and **NodeJs** with **RabbitMQ** and **Kafka** message brokers.  
 It enables **publisher/consumer benchmarks** and **load tests** using **k6**.
 
 ---
@@ -18,6 +18,10 @@ perf-test-dotnet-python-mq/
 ├── python-api/                   # Python FastAPI publisher (Rabbit + Kafka)
 ├── python-rabbit-consumer/       # Python RabbitMQ consumer
 ├── python-kafka-consumer/        # Python Kafka consumer
+|
+├── node-api/                   # Node FastAPI publisher (Rabbit + Kafka)
+├── node-rabbit-consumer/       # Node RabbitMQ consumer
+├── node-kafka-consumer/        # node Kafka consumer
 │
 ├── docker-compose.yml        # Infrastructure for all services
 │

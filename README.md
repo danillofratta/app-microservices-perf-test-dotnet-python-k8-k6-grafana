@@ -55,25 +55,8 @@ This will start:
 - Kafka (`localhost:9092`)
 - .NET API (`localhost:5000`)
 - Python API (`localhost:8000`)
+- NodeJs API (`localhost:3001`)
 - All .NET and Python consumers
-
----
-
-## 🔁 Publish Messages
-
-### .NET API
-```bash
-curl -X POST http://localhost:5000/api/publish/rabbit -H "Content-Type: application/json" -d "{"message": "Hello from .NET Rabbit"}"
-curl -X POST http://localhost:5000/api/publish/kafka -H "Content-Type: application/json" -d "{"message": "Hello from .NET Kafka"}"
-```
-
-### Python API
-```bash
-curl -X POST http://localhost:8000/publish/rabbit -H "Content-Type: application/json" -d "{"message": "Hello from Python Rabbit"}"
-curl -X POST http://localhost:8000/publish/kafka -H "Content-Type: application/json" -d "{"message": "Hello from Python Kafka"}"
-```
-
-Each message will appear in the respective consumer logs.
 
 ---
 
@@ -96,6 +79,11 @@ This script simulates **10 virtual users** for **30 seconds** continuously sendi
 
 - RabbitMQ Dashboard → [http://localhost:15672](http://localhost:15672)
 - Kafka can be monitored using CLI or external UI tools such as **Kafdrop** or **Kafka UI**.
+- Grafana -> [http://localhost:3000] 
+  - add data source  InfluxDB
+    - url: http://influxdb:8086
+    - database: k6 
+  - dashboard, select option import and informe 2587 select data souce Influxdb  
 
 ---
 
@@ -110,7 +98,7 @@ To deploy this setup on Kubernetes:
 
 ## 🧠 Notes
 
-- Each stack (.NET and Python) includes publishers and consumers for both RabbitMQ and Kafka.
+- Each stack (.NET and Python and NodeJs) includes publishers and consumers for both RabbitMQ and Kafka.
 - Docker Compose handles all dependencies and service startup order.
 - Easily extend to other message brokers or databases for comparison.
 
